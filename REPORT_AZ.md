@@ -37,7 +37,7 @@ Təhvil üçün “0 xəta” şərti ödənmir.
 
 ## Əhatə olunmayan yoxlamalar
 
-Real sifariş/səbət dəyişikliyi, ödəniş, login rolları, form göndərişi, fayl yükləmə, dəyişiklik yaradan təhlükəsizlik sınaqları, deploy/rollback və server logları yoxlanılmayıb. Lighthouse/load-test və real istifadəçi LCP/INP/CLS ölçüləri aparılmayıb — **No data**. Pixel emulyasiyası real Android/iPhone, Firefox və Edge yoxlamasını əvəz etmir.
+Real sifariş/səbət dəyişikliyi, ödəniş, login rolları, form göndərişi, fayl yükləmə, dəyişiklik yaradan təhlükəsizlik sınaqları, deploy/rollback və server logları yoxlanılmayıb. Dizayn nümunələri ilə pixel-səviyyəli vizual müqayisə aparılmayıb. Lighthouse/load-test və real istifadəçi LCP/INP/CLS ölçüləri aparılmayıb — **No data**. Pixel emulyasiyası real Android/iPhone, Firefox və Edge yoxlamasını əvəz etmir.
 
 ## Yenidən işə salma
 
