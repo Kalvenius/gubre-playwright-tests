@@ -8,6 +8,8 @@
     "test:desktop": "playwright test --project=desktop-chrome",
     "test:mobile": "playwright test --project=mobile-chrome",
     "test:cart-preview": "playwright test tests/cart-preview.spec.ts --project=desktop-chrome",
+    "test:checkout-readiness": "playwright test tests/checkout-readiness.spec.ts --project=desktop-chrome",
+    "checkout:manual": "node scripts/open-checkout.mjs",
     "report": "playwright show-report"
   },
   "devDependencies": {

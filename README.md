@@ -19,6 +19,8 @@ npx playwright show-report
 
 ## Səbət ssenarisini GitHub Actions-dan işə salmaq
 
-GitHub-da **Actions → Gübrə.az səbət yoxlaması → Run workflow** seçin. Workflow yalnız `https://test.gubre.az` ünvanında işləyir; məhsulu səbətə əlavə edir, səbət səhifəsində yoxlayır və sifariş/ödəniş təsdiqindən əvvəl dayanır. Real sifariş və ödəniş göndərilmir.
+GitHub-da **Actions → Gübrə.az sifarişə hazırlıq yoxlaması → Run workflow** seçin. Workflow yalnız `https://test.gubre.az` ünvanında işləyir; məhsulu səbətə əlavə edir, checkout formasının açıldığını yoxlayır və sifariş/ödəniş təsdiqindən əvvəl dayanır. Real sifariş və ödəniş göndərilmir. Hazırkı checkout-da kart sahələri yoxdur, yalnız nəğd ödəniş seçimidir.
 
 İcra nəticəsi, Playwright HTML hesabatı və test artefaktları workflow tamamlandıqdan sonra Actions run səhifəsində mövcud olacaq. Workflow-u başlatmaq üçün GitHub hesabında repozitoriyaya uyğun icazə tələb olunur.
+
+Ödənişdən əvvəlki checkout formasını kompüterinizdə açmaq üçün `npm run checkout:manual` işlədin. Bu, görünən Chrome pəncərəsində test məhsulunu səbətə əlavə edib checkout səhifəsinə keçir və orada gözləyir. Səhifəni yoxlayıb özünüz davam edə bilərsiniz; skript şəxsi məlumatları doldurmur və sifariş/ödəniş düyməsinə basmır. Hazırkı `test.gubre.az` checkout səhifəsində kart məlumatı sahələri yoxdur və yalnız nəğd ödəniş seçimi göstərilir. Real ödəniş üçün bu ssenaridən istifadə etməyin.

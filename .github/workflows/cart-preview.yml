@@ -1,4 +1,4 @@
-name: Gübrə.az səbət yoxlaması
+name: Gübrə.az sifarişə hazırlıq yoxlaması
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   cart-preview:
-    name: Test mühitində səbəti yoxla
+    name: Test mühitində səbət və checkout-u yoxla
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,11 +33,14 @@ jobs:
       - name: Səbət ssenarisini icra et
         run: npm run test:cart-preview
 
+      - name: Checkout formasını yoxla
+        run: npm run test:checkout-readiness
+
       - name: Hesabat və test artefaktlarını saxla
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gubre-cart-preview-report
+          name: gubre-checkout-readiness-report
           path: |
             playwright-report/
             test-results/
