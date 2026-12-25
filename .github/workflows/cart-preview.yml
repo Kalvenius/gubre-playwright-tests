@@ -1,0 +1,45 @@
+name: Gübrə.az səbət yoxlaması
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cart-preview:
+    name: Test mühitində səbəti yoxla
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE_URL: https://test.gubre.az
+
+    steps:
+      - name: Repozitoriyanı götür
+        uses: actions/checkout@v4
+
+      - name: Node.js quraşdır
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Asılılıqları quraşdır
+        run: npm ci
+
+      - name: Playwright Chromium quraşdır
+        run: npx playwright install --with-deps chromium
+
+      - name: Səbət ssenarisini icra et
+        run: npm run test:cart-preview
+
+      - name: Hesabat və test artefaktlarını saxla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gubre-cart-preview-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14

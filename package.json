@@ -7,6 +7,7 @@
     "test": "playwright test",
     "test:desktop": "playwright test --project=desktop-chrome",
     "test:mobile": "playwright test --project=mobile-chrome",
+    "test:cart-preview": "playwright test tests/cart-preview.spec.ts --project=desktop-chrome",
     "report": "playwright show-report"
   },
   "devDependencies": {
